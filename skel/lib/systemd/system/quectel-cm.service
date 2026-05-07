@@ -1,0 +1,13 @@
+[Unit]
+Description=Quectel CM modem dialer
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/quectel-CM -s m2m-5g-router.lguplus.co.kr
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

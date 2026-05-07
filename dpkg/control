@@ -1,0 +1,9 @@
+Package: __package_name__
+Version: __version__
+Section: net
+Priority: optional
+Architecture: __arch__
+Maintainer: Quectel CM Build Maintainers <maintainers@example.com>
+Depends: systemd
+Description: Quectel CM modem dialer
+ Build and runtime package for the quectel-CM modem dialer binary.
