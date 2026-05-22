@@ -1,0 +1,13 @@
+#!/bin/bash
+
+IFACE="$1"
+STATE="$2"
+
+if [ "$IFACE" = "wwan0" ] && [ "$STATE" = "up" ]; then
+
+    GW=$(ip route | awk '/default/ && /wwan0/ {print $3; exit}')
+
+    sed -i "s/^LOCAL_GATEWAY=.*/LOCAL_GATEWAY=\"$GW\"/" /etc/vpnclient/config
+
+    systemctl restart vpnclient
+fi
